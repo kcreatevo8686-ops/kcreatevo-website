@@ -16,6 +16,9 @@ const cfg = require("./site.config.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const PAGES = path.join(ROOT, "src", "pages");
+// Cache-busting: ?v=<content hash> so browsers fetch new CSS/JS after each deploy
+const ver = (rel) => require("crypto").createHash("md5").update(fs.readFileSync(path.join(ROOT, rel))).digest("hex").slice(0, 8);
+const V = { css: ver("assets/css/styles.css"), main: ver("assets/js/main.js"), config: ver("assets/js/config.js") };
 const waUrl = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(cfg.whatsappMessage)}`;
 
 /* ---------- Icons (24×24, stroke) ---------- */
@@ -371,7 +374,7 @@ ${url ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=${V.css}">
 <script>document.documentElement.classList.remove("no-js");</script>
 ${m.jsonld ? `<script type="application/ld+json">${JSON.stringify(m.jsonld)}</script>` : ""}
 </head>`;
@@ -404,8 +407,8 @@ ${header(meta.nav)}
 ${body}
 </main>
 ${footer()}
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/config.js?v=${V.config}"></script>
+<script src="assets/js/main.js?v=${V.main}" defer></script>
 </body>
 </html>
 `;
