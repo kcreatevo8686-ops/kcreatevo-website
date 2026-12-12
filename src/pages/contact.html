@@ -1,0 +1,40 @@
+<!--meta {"title":"Contact Kcreatevo | Free Marketing Consultation","description":"Contact Kcreatevo for social media marketing, ads, branding or a new website. Call, WhatsApp or send an enquiry for a free consultation.","nav":"contact","out":"contact.html"} -->
+
+<section class="page-hero" aria-labelledby="page-title">
+  {{decor:page}}
+  <div class="container page-hero-grid">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Contact</span></nav>
+      <span class="eyebrow">Contact us</span>
+      <h1 id="page-title">Ready to grow your brand? <span class="grad-text">Let's talk.</span></h1>
+      <p class="lead">Tell us a little about your business and what you want to achieve. We'll review your enquiry and get back to you with ideas and next steps.</p>
+    </div>
+    {{decor:pageArtChat}}
+  </div>
+</section>
+
+<section class="section" aria-label="Contact details and enquiry form">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <h2 style="font-size:clamp(1.6rem,2.6vw,2.1rem)">Reach us your way</h2>
+      <p class="lead" style="margin-bottom:24px">Prefer a quick chat? Tap to call or message us on WhatsApp.</p>
+      <ul class="contact-list">
+        <li><a class="contact-item" href="tel:{{tel}}"><span class="ci-icon">{{icon:phone}}</span><span><small>Call us</small><b>{{phone}}</b></span></a></li>
+        <li><a class="contact-item" href="{{wa}}" target="_blank" rel="noopener" data-track="whatsapp"><span class="ci-icon" style="background:#1FAF55">{{icon:whatsapp}}</span><span><small>WhatsApp</small><b>{{phone}}</b></span></a></li>
+        <li><a class="contact-item" href="mailto:{{email}}"><span class="ci-icon">{{icon:mail}}</span><span><small>Email</small><b>{{email}}</b></span></a></li>
+        <!--if:hours--><li><div class="contact-item"><span class="ci-icon">{{icon:clock}}</span><span><small>Working hours</small><b>{{hours}}</b></span></div></li><!--/if:hours-->
+      </ul>
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:1.05rem">What happens next?</h3>
+        <ol style="margin:0;padding-left:1.2em;color:var(--ink-3);font-size:.96rem">
+          <li>We review your enquiry and business.</li>
+          <li>We call or WhatsApp you to understand your goals.</li>
+          <li>You receive ideas, a suggested plan and a clear quote.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="reveal">
+      {{form:contactForm:Send us your enquiry}}
+    </div>
+  </div>
+</section>
