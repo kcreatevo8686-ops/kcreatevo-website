@@ -746,7 +746,7 @@ body.form-focus .wa-float { opacity: 0; pointer-events: none; }
   .header-cta .btn { display: none; }
   body.menu-open { overflow: hidden; }
 
-  .hero-grid, .page-hero-grid, .why-grid, .contact-grid, .faq-layout, .cta-band-grid { grid-template-columns: 1fr; }
+  .hero-grid, .page-hero-grid, .why-grid, .contact-grid, .faq-layout, .cta-band-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-art { height: 480px; max-width: 520px; margin-inline: auto; width: 100%; }
   .page-hero-art { display: none; }
   .process { grid-template-columns: repeat(2, 1fr); row-gap: 44px; }
@@ -763,6 +763,9 @@ body.form-focus .wa-float { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) {
   body { font-size: 1rem; }
   .eyebrow { letter-spacing: .14em; font-size: .74rem; }
+  .btn { white-space: normal; text-align: center; }
+  h1 { overflow-wrap: break-word; }
+  .grid-4, .grid-3, .grid-2, .plans, .values, .process, .form-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .container { width: min(100% - 32px, var(--container)); }
   .grid-4, .grid-3, .grid-2, .plans, .values { grid-template-columns: 1fr; }
   .plans .plan:last-child { grid-column: auto; }
